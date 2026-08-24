@@ -104,7 +104,9 @@ if page == "📝 Data Entry":
                         st.success(f"✓ {len(data)} values")
                     except ValueError:
                         st.error("Invalid data format. Use numbers only.")
-                        groups.append([])\n    \n    elif input_method == "CSV Upload":
+                        groups.append([])
+    
+    elif input_method == "CSV Upload":
         st.subheader("Upload CSV File")
         uploaded_file = st.file_uploader("Choose a CSV file", type="csv")
         
@@ -172,7 +174,8 @@ if page == "📝 Data Entry":
         if groups and all(len(g) > 0 for g in groups):
             if st.button("✓ Load Data for Analysis", use_container_width=True, type="primary"):
                 try:
-                    st.session_state.anova_obj = OneWayANOVA(groups, group_names[:len(groups)])\n                    st.session_state.data_entered = True
+                    st.session_state.anova_obj = OneWayANOVA(groups, group_names[:len(groups)])
+                    st.session_state.data_entered = True
                     st.success("✓ Data loaded successfully!")
                     st.balloons()
                 except Exception as e:
